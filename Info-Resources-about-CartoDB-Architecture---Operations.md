@@ -1,5 +1,3 @@
-# Info Resources about CartoDB Architecture / Operations
-
 ## Official CARTO sources
 
 * [Talks / slide decks by CARTO employees](https://github.com/CartoDB/talks). _Note that in order to view some of the content, you may need to run it through a webserver. The simplest way to do that is probably to use `python3 -m http.server` in the directory of one of the talks (where there is an index.html page)._
