@@ -1,0 +1,30 @@
+These are questions about CartoDB architecture / operations that we don't currently have enough information to answer. We'll add more questions (and hopefully answers as well) as we go along.
+
+* What is the definitive list of dependencies for:
+    * The Windshaft tile server?
+    * The SQL API server?
+    * The CartoDB Rails application?
+    * The CartoDB resque process?
+* For those services, and the PostgreSQL extensions, what additional dependencies are require for running their test suites?
+* Within the CartoDB stack, what is the function of each of the following PostgreSQL extensions:
+    * cartodb-postgresql
+    * crankshaft
+    * data-services
+    * dataservices-api
+    * observatory
+* What is the 'invalidation service', and how is it configured and run?
+* What configuration values are stored in PostgreSQL via the `CDB_Conf_[Set|Get]Conf` functions? What processes or functions do those values relate to?
+* What combination of software versions is optimal, for both Carto packages and external dependencies?
+* What is the relationship meant to be between the metadata databases in PostgreSQL and Redis?
+* What rake tasks are available via the rails application, and what do they do or manage?
+* What configuration is necessary for each of the non-Carto services:
+    * Redis
+    * Varnish HTTP cache
+    * PostgreSQL
+    * Nginx (or other reverse-proxy / load balancer)
+* What services need to be able to talk to each other, and what configuration parameters inform the connection parameters for those connections?
+* Which inter-service connections should be proxied through Nginx?
+* Which inter-service connections should be made directly?
+* Which connections should have the Varnish cache server as an intermediary?
+* What are 'ghost tables'? How should inter-service communications be configured to enable or otherwise support them?
+* Which resource types are touched by the invalidation service?
