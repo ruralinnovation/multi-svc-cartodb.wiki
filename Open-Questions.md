@@ -5,7 +5,7 @@ These are questions about CartoDB architecture / operations that we don't curren
     * The SQL API server?
     * The CartoDB Rails application?
     * The CartoDB resque process?
-* For those services, and the PostgreSQL extensions, what additional dependencies are require for running their test suites?
+* For those services, and the PostgreSQL extensions, what additional dependencies are required for running their test suites?
 * Within the CartoDB stack, what is the function of each of the following PostgreSQL extensions:
     * cartodb-postgresql
     * crankshaft
