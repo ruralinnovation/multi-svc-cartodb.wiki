@@ -1,0 +1,13 @@
+This is a collection of operations concerns or red flags that one might have about the CartoDB stack:
+
+* It appears to entirely defer a significant chunk of its data security model to PostgreSQL role permissions.
+* For non-Builder access it uses an authentication model based on single-part API keys, and at least one of those keys (the 'master' key for a given account) imparts not only remote data _access_, but the ability to run arbitrary DDL statements against the database it links to. Those keys are not time-based or auto-rotated, and the only solution for one being in the wild is to manually invalidate / regenerate the key. Additionally, as a consequence of key regeneration, any external application using that key will need to be separately updated.
+* The dependencies for multiple parts of the CartoDB stack appear to be exceedingly stale. It relies in some parts explicitly on (for instance) Python 2, which is scheduled for end-of-life at the end of 2019. It is also multiple major point releases behind on Ruby. Of more concern, it appears that the Node dependencies for CartoDB, Windshaft, and SQL API are sufficiently behind to raise a number of moderate and high level vulnerabilities when examined with `npm audit`.
+* There is a very tight coupling between many individual components of the architecture.
+* Tracing the execution flow created by a single page load is often extremely difficult:
+    * It originates with a call to either the rails application or a set of compiled front end assets of that app
+    * The javascript assets in the front end may make calls to the Rails server, the Windshaft tile server, the SQL API server, or some combination of all three.
+    * Those services typically respond to such calls by drawing on one or both of the PostgreSQL and Redis persistence stores, which hold closely related copies of many different types of data.
+    * In many cases, calls which touch the PostgreSQL data stores will trigger business logic contained in PostgreSQL extensions.
+    * Some of those extensions are empowered to not only alter data within Postgres, but to initiate their own network calls to other services--including calls which alter data on those services, such as within the Redis data store.
+* Logging configuration is unconsolidated by default, meaning that tracing the execution of a single user-initiated event requires manually parsing upwards of 5-7 different log streams.
