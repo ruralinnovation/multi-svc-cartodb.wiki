@@ -1,4 +1,4 @@
-This is a collection of operations concerns or red flags that one might have about the CartoDB stack:
+This is a collection of operations concerns or red flags that one might have about deploying the CartoDB stack:
 
 * It appears to entirely defer a significant chunk of its data security model to PostgreSQL role permissions.
 * For non-Builder access it uses an authentication model based on single-part API keys, and at least one of those keys (the 'master' key for a given account) imparts not only remote data _access_, but the ability to run arbitrary DDL statements against the database it links to. Those keys are not time-based or auto-rotated, and the only solution for one being in the wild is to manually invalidate / regenerate the key. Additionally, as a consequence of key regeneration, any external application using that key will need to be separately updated.
