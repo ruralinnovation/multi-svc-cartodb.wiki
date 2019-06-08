@@ -1,3 +1,5 @@
+The following lists focus on the architecture and operations of open-source CartoDB. There's a lot of _user_ level documentation out there, but at present (2019-06-08) a real dearth of _operator_ level info. 
+
 ## Official CARTO sources
 
 * [Talks / slide decks by CARTO employees](https://github.com/CartoDB/talks). _Note that in order to view some of the content, you may need to run it through a webserver. The simplest way to do that is probably to use `python3 -m http.server` in the directory of one of the talks (where there is an index.html page)._
