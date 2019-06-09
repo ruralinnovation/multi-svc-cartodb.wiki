@@ -29,3 +29,4 @@ These are questions about CartoDB architecture / operations that we don't curren
 * What are 'ghost tables'? How should inter-service communications be configured to enable or otherwise support them?
 * Which resource types are touched by the invalidation service?
 * How and when are metrics emitted? What captures those metrics? If it is statsd, what configuration does that use?
+* Can the resque process be run on a separate host from the rails application, to allow those two things to scale independently?
