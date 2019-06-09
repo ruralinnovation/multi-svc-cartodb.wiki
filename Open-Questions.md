@@ -28,3 +28,4 @@ These are questions about CartoDB architecture / operations that we don't curren
 * Which connections should have the Varnish cache server as an intermediary?
 * What are 'ghost tables'? How should inter-service communications be configured to enable or otherwise support them?
 * Which resource types are touched by the invalidation service?
+* How and when are metrics emitted? What captures those metrics? If it is statsd, what configuration does that use?
