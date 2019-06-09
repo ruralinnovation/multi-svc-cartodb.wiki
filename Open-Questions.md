@@ -30,3 +30,8 @@ These are questions about CartoDB architecture / operations that we don't curren
 * Which resource types are touched by the invalidation service?
 * How and when are metrics emitted? What captures those metrics? If it is statsd, what configuration does that use?
 * Can the resque process be run on a separate host from the rails application, to allow those two things to scale independently?
+
+## Cloud deployment questions
+
+* Can the PostgreSQL cluster be hosted on a managed service like AWS’s RDS, or does it require operators to manage a custom instance?
+* Can the Redis data store be hosted on a managed service like AWS’s ElastiCache?
