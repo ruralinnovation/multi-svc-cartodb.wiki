@@ -7,7 +7,7 @@ This is a collection of operations concerns or red flags that one might have abo
 * Tracing the execution flow created by a single page load is often extremely difficult:
     * It originates with a call to either the rails application or a set of compiled front end assets of that app
     * The javascript assets in the front end may make calls to the Rails server, the Windshaft tile server, the SQL API server, or some combination of all three.
-    * Those services typically respond to such calls by drawing on one or both of the PostgreSQL and Redis persistence stores, which hold closely related copies of many different types of data.
+    * Those services typically respond to such calls by drawing on one or both of the PostgreSQL and Redis persistence stores, which hold closely related (but unpredictably divergent) copies of many different types of data.
     * In many cases, calls which touch the PostgreSQL data stores will trigger business logic contained in PostgreSQL extensions.
     * Some of those extensions are empowered to not only alter data within Postgres, but to initiate their own network calls to other services--including calls which alter data on those services, such as within the Redis data store.
 * Logging configuration is unconsolidated by default, meaning that tracing the execution of a single user-initiated event requires manually parsing upwards of 5-7 different log streams.
