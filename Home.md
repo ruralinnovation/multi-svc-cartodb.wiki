@@ -1,7 +1,7 @@
 Hello! This project is aimed at consolidating information about building and running the open-source version of the CartoDB stack. Specifically, we're interested in:
 
 * How the individual services are architected, and how all the services are composed into a working application.
-* How that application / stack can be most effectively operated as a containerized deployment, for local and cloud deployments.
+* How that application / stack can be most effectively operated as a containerized deployment, for local and cloud environments.
 
 Currently we have the following wiki pages:
 
