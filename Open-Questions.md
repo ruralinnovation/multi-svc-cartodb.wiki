@@ -30,7 +30,7 @@ These are questions about CartoDB architecture / operations that we don't curren
 * Which resource types are touched by the invalidation service?
 * How and when are metrics emitted? What captures those metrics? If it is statsd, what configuration does that use?
 * Can the resque process be run on a separate host from the rails application, to allow those two things to scale independently?
-
+* What is the 'groups API', and how does it need to be configured?
 
 ## Cloud deployment questions
 
