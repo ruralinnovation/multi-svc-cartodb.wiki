@@ -36,3 +36,6 @@ These are questions about CartoDB architecture / operations that we don't curren
 
 * Can the PostgreSQL cluster be hosted on a managed service like AWS’s RDS, or does it require operators to manage a custom instance?
 * Can the Redis data store be hosted on a managed service like AWS’s ElastiCache?
+* Can the resque process be hosted/scaled separately from the Rails server?
+* What configuration items should be stored in a managed k/v store?
+* What configuration items need to be stored in a secrets management system?
