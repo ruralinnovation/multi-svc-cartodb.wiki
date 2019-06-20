@@ -15,6 +15,7 @@ These are questions about CartoDB architecture / operations that we don't curren
 * What is the 'invalidation service', and how is it configured and run?
 * What configuration values are stored in PostgreSQL via the `CDB_Conf_[Set|Get]Conf` functions? What processes or functions do those values relate to?
 * What combination of software versions is optimal, for both Carto packages and external dependencies?
+* Is there a consistent versioning methodology across repositories, and if so, what is it? Does the HEAD of master always reflect prod deployable code, as when using git-flow, or is master the state of the next release candidate?
 * What is the relationship meant to be between the metadata databases in PostgreSQL and Redis?
 * What rake tasks are available via the rails application, and what do they do or manage?
 * What configuration is necessary for each of the non-Carto services:
