@@ -13,6 +13,9 @@ These are questions about CartoDB architecture / operations that we don't curren
     * dataservices-api
     * observatory
 * What is the 'invalidation service', and how is it configured and run?
+    * _2019-06-21_ 
+        * It's a [Rails Service Object](https://www.toptal.com/ruby-on-rails/rails-service-objects-tutorial), with code at `lib/carto/visualization_invalidation_service.rb`. It's discussed in the [PR that introduced it](https://github.com/CartoDB/cartodb/pull/12096).
+        * It invalidates multiple caches for a given visualization and its dependent visualizations, in Redis and Varnish. It then invalidates anything which was affected by the initial invalidation, before finally calling `update_or_destroy_named_map` (which triggers either `destroy` or `upsert` in `lib/carto/named_maps/api.rb`)
 * What configuration values are stored in PostgreSQL via the `CDB_Conf_[Set|Get]Conf` functions? What processes or functions do those values relate to?
 * What combination of software versions is optimal, for both Carto packages and external dependencies?
 * Is there a consistent versioning methodology across repositories, and if so, what is it? Does the HEAD of master always reflect prod deployable code, as when using git-flow, or is master the state of the next release candidate?
