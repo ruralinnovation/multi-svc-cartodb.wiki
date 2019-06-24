@@ -22,3 +22,9 @@ FROM users AS u
 JOIN visualizations AS v ON (u.id = v.user_id)
 ORDER BY u.username, v.privacy, v.type, v.name;
 ```
+
+**Usernames and user database names for all users**
+
+```SQL
+SELECT username, database_name FROM users;
+```
