@@ -111,3 +111,5 @@ Carto uses several kinds of databases within PostgreSQL:
 
 
 ## User Databases
+
+## Geocoding Database
