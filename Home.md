@@ -11,3 +11,5 @@ Currently we have the following wiki pages:
 * [Other projects similar to this one](Similar-Projects)
 * [Known dependencies list, by service](Known-Dependencies)
 * [Potential dependencies list, needs disaggregation](Potential-Dependencies)
+* [Useful Operator Commands](Useful-Operator-Commands)
+* [Useful SQL Queries](Useful-SQL-Queries)
