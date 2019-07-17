@@ -1,0 +1,414 @@
+# Configuration: CartoDB
+
+This page lists the configuration values that can be used with the CartoDB Rails and Resque processes, by file.
+
+## `config/app_config.yml`
+
+### Core Settings
+
+* `account_host`
+* `account_path`
+* `cartodb_central_domain_name`
+* `cartodb_com_hosted`
+* `disable_file`
+* `http_port`
+* `https_port`
+* `mandatory_keys`
+* `vizjson_cache_domains`
+
+### Backing Service Settings
+
+#### CARTO Backing Services
+
+* `dataservices`
+    * `dataservices.enabled`
+        * `dataservices.enabled.data_observatory`
+        * `dataservices.enabled.geocoder_internal`
+        * `dataservices.enabled.hires_geocoder`
+        * `dataservices.enabled.isolines`
+        * `dataservices.enabled.routing`
+* `exporter`
+    * `exporter.exporter_temporal_folder`
+    * `exporter.s3`
+        * `exporter.s3.access_key_id`
+        * `exporter.s3.async_long_uploads`
+        * `exporter.s3.bucket_name`
+        * `exporter.s3.region`
+        * `exporter.s3.secret_access_key`
+        * `exporter.s3.url_ttl`
+    * `exporter.uploads_path`
+* `geocoder`
+    * `geocoder.api`
+        * `geocoder.api.dbname`
+        * `geocoder.api.host`
+        * `geocoder.api.port`
+        * `geocoder.api.user`
+    * `geocoder.app_id`
+    * `geocoder.base_url`
+    * `geocoder.cache`
+        * `geocoder.cache.api_key`
+        * `geocoder.cache.base_url`
+        * `geocoder.cache.table_name`
+    * `geocoder.internal`
+        * `geocoder.internal.api_key`
+        * `geocoder.internal.username`
+    * `geocoder.mailto`
+    * `geocoder.mapbox`
+        * `geocoder.mapbox.search_bar_api_key`
+    * `geocoder.non_batch_base_url`
+    * `geocoder.search_bar_provider`
+    * `geocoder.token`
+    * `geocoder.tomtom`
+        * `geocoder.tomtom.search_bar_api_key`
+* `importer`
+    * `importer.blacklisted_ip_addr`
+    * `importer.content_guessing`
+        * `importer.content_guessing.enabled`
+        * `importer.content_guessing.minimum_entropy`
+        * `importer.content_guessing.sample_size`
+        * `importer.content_guessing.threshold`
+* `invalidation_service`
+    * `invalidation_service.critical`
+    * `invalidation_service.enabled`
+    * `invalidation_service.host`
+    * `invalidation_service.port`
+    * `invalidation_service.retries`
+    * `invalidation_service.timeout`
+    * `invalidation_service.trigger_verbose`
+* `redis`
+    * `redis.connect_timeout`
+    * `redis.databases`
+        * `redis.databases.api_credentials`
+        * `redis.databases.limits_metadata`
+        * `redis.databases.redis_migrator_logs`
+        * `redis.databases.tables_metadata`
+        * `redis.databases.users_metadata`
+    * `redis.host`
+    * `redis.port`
+    * `redis.read_timeout`
+    * `redis.write_timeout`
+* `sql_api`
+    * `sql_api.private`
+        * `sql_api.private.domain`
+        * `sql_api.private.endpoint`
+        * `sql_api.private.port`
+        * `sql_api.private.protocol`
+    * `sql_api.public`
+        * `sql_api.public.domain`
+        * `sql_api.public.endpoint`
+        * `sql_api.public.port`
+        * `sql_api.public.protocol`
+* `tiler`
+    * `tiler.filter`
+    * `tiler.internal`
+        * `tiler.internal.domain`
+        * `tiler.internal.host`
+        * `tiler.internal.port`
+        * `tiler.internal.protocol`
+        * `tiler.internal.verifycert`
+    * `tiler.private`
+        * `tiler.private.domain`
+        * `tiler.private.port`
+        * `tiler.private.protocol`
+        * `tiler.private.verifycert`
+    * `tiler.public`
+        * `tiler.public.domain`
+        * `tiler.public.port`
+        * `tiler.public.protocol`
+        * `tiler.public.verifycert`
+* `user_migrator`
+    * `user_migrator.pg_dump_bin_path`
+    * `user_migrator.pg_restore_bin_path`
+    * `user_migrator.s3`
+        * `user_migrator.s3.access_key_id`
+        * `user_migrator.s3.async_long_uploads`
+        * `user_migrator.s3.bucket_name`
+        * `user_migrator.s3.region`
+        * `user_migrator.s3.secret_access_key`
+        * `user_migrator.s3.url_ttl`
+    * `user_migrator.uploads_path`
+    * `user_migrator.user_exports_folder`
+    * `user_migrator.user_imports_folder`
+* `varnish_management`
+    * `varnish_management.critical`
+    * `varnish_management.host`
+    * `varnish_management.http_port`
+    * `varnish_management.port`
+    * `varnish_management.purge_command`
+    * `varnish_management.retries`
+    * `varnish_management.timeout`
+    * `varnish_management.trigger_verbose`
+
+#### Third Party Backing Services
+
+* `cdn_url`
+    * `cdn_url.http`
+    * `cdn_url.https`
+
+
+***
+
+* `aggregation_tables`
+    * `aggregation_tables.dbname`
+    * `aggregation_tables.host`
+    * `aggregation_tables.password`
+    * `aggregation_tables.port`
+    * `aggregation_tables.tables`
+        * `aggregation_tables.tables.admin0`
+        * `aggregation_tables.tables.admin1`
+    * `aggregation_tables.username`
+* `app_assets`
+    * `app_assets.asset_host`
+* `assets`
+    * `assets.max_file_size`
+    * `assets.region`
+    * `assets.s3_bucket_name`
+* `avatars`
+    * `avatars.base_url`
+    * `avatars.colors`
+    * `avatars.gravatar_enabled`
+    * `avatars.kinds`
+* `aws`
+    * `aws.s3`
+        * `aws.s3.access_key_id`
+        * `aws.s3.region`
+        * `aws.s3.secret_access_key`
+* `basemaps`
+    * `basemaps.CARTO`
+        * `basemaps.CARTO.voyager_labels`
+            * `basemaps.CARTO.voyager_labels.attribution`
+            * `basemaps.CARTO.voyager_labels.className`
+            * `basemaps.CARTO.voyager_labels.default`
+            * `basemaps.CARTO.voyager_labels.labels`
+            * `basemaps.CARTO.voyager_labels.labels.urlTemplate`
+            * `basemaps.CARTO.voyager_labels.labels.urlTemplate2x`
+            * `basemaps.CARTO.voyager_labels.maxZoom`
+            * `basemaps.CARTO.voyager_labels.minZoom`
+            * `basemaps.CARTO.voyager_labels.name`
+            * `basemaps.CARTO.voyager_labels.subdomains`
+            * `basemaps.CARTO.voyager_labels.urlTemplate`
+            * `basemaps.CARTO.voyager_labels.urlTemplate2x`
+    * `basemaps.GMaps`
+        * `basemaps.GMaps.roadmap`
+            * `basemaps.GMaps.roadmap.baseType`
+            * `basemaps.GMaps.roadmap.className`
+            * `basemaps.GMaps.roadmap.default`
+            * `basemaps.GMaps.roadmap.maxZoom`
+            * `basemaps.GMaps.roadmap.minZoom`
+            * `basemaps.GMaps.roadmap.name`
+            * `basemaps.GMaps.roadmap.style`
+* `common_data`
+    * `common_data.base_url`
+    * `common_data.format`
+    * `common_data.generate_every`
+    * `common_data.protocol`
+    * `common_data.username`
+* `connectors`
+    * `connectors.hive`
+        * `connectors.hive.enabled`
+        * `connectors.hive.max_rows`
+    * `connectors.mysql`
+        * `connectors.mysql.enabled`
+        * `connectors.mysql.max_rows`
+    * `connectors.odbc`
+        * `connectors.odbc.enabled`
+        * `connectors.odbc.max_rows`
+    * `connectors.postgresql`
+        * `connectors.postgresql.enabled`
+        * `connectors.postgresql.max_rows`
+    * `connectors.sqlserver`
+        * `connectors.sqlserver.enabled`
+        * `connectors.sqlserver.max_rows`
+* `data_library`
+    * `data_library.path`
+    * `data_library.username`
+* `datasource_search`
+    * `datasource_search.twitter_search`
+        * `datasource_search.twitter_search.customized`
+            * `datasource_search.twitter_search.customized.custom1`
+            * `datasource_search.twitter_search.customized.custom1.auth_required`
+            * `datasource_search.twitter_search.customized.custom1.password`
+            * `datasource_search.twitter_search.customized.custom1.ratelimit_active`
+            * `datasource_search.twitter_search.customized.custom1.ratelimit_concurrency`
+            * `datasource_search.twitter_search.customized.custom1.ratelimit_ttl`
+            * `datasource_search.twitter_search.customized.custom1.ratelimit_wait_secs`
+            * `datasource_search.twitter_search.customized.custom1.search_url`
+            * `datasource_search.twitter_search.customized.custom1.username`
+            * `datasource_search.twitter_search.customized_orgs_list`
+            * `datasource_search.twitter_search.customized_user_list`
+        * `datasource_search.twitter_search.entity_to_config_map`
+        * `datasource_search.twitter_search.standard`
+            * `datasource_search.twitter_search.standard.auth_required`
+            * `datasource_search.twitter_search.standard.password`
+            * `datasource_search.twitter_search.standard.ratelimit_active`
+            * `datasource_search.twitter_search.standard.ratelimit_concurrency`
+            * `datasource_search.twitter_search.standard.ratelimit_ttl`
+            * `datasource_search.twitter_search.standard.ratelimit_wait_secs`
+            * `datasource_search.twitter_search.standard.search_url`
+            * `datasource_search.twitter_search.standard.username`
+* `datasources`
+    * `datasources.arcgis_enabled`
+    * `datasources.salesforce_enabled`
+* `debug_assets`
+* `dropbox_api_key`
+* `enforce_non_empty_layer_css`
+* `error_track`
+* `error_track.percent_users`
+* `error_track.url`
+* `explore_api`
+* `explore_api.username`
+* `facebook`
+    * `facebook.admins`
+    * `facebook.app_id`
+* `gdrive`
+    * `gdrive.api_key`
+    * `gdrive.app_id`
+* `google_analytics`
+    * `google_analytics.domain`
+    * `google_analytics.embeds`
+    * `google_analytics.primary`
+* `google_tag_manager`
+    * `google_tag_manager.embeds`
+    * `google_tag_manager.primary`
+* `graphite_public`
+    * `graphite_public.host`
+    * `graphite_public.port`
+* `http_client_logs`
+* `http_header_authentication`
+    * `http_header_authentication.autocreation`
+    * `http_header_authentication.field`
+    * `http_header_authentication.header`
+* `hubspot`
+* `layer_opts`
+    * `layer_opts.background`
+        * `layer_opts.background.kind`
+        * `layer_opts.background.options`
+    * `layer_opts.data`
+        * `layer_opts.data.infowindow`
+            * `layer_opts.data.infowindow.template_name`
+        * `layer_opts.data.kind`
+        * `layer_opts.data.options`
+            * `layer_opts.data.options.auto_bound`
+            * `layer_opts.data.options.debug`
+            * `layer_opts.data.options.extra_params`
+            * `layer_opts.data.options.interactivity`
+            * `layer_opts.data.options.opacity`
+            * `layer_opts.data.options.query`
+            * `layer_opts.data.options.sql_domain`
+            * `layer_opts.data.options.sql_port`
+            * `layer_opts.data.options.sql_protocol`
+            * `layer_opts.data.options.style_version`
+            * `layer_opts.data.options.tile_style_history`
+            * `layer_opts.data.options.tiler_domain`
+            * `layer_opts.data.options.tiler_port`
+            * `layer_opts.data.options.tiler_protocol`
+            * `layer_opts.data.options.visible`
+    * `layer_opts.default_tile_styles`
+        * `layer_opts.default_tile_styles.geometry`
+        * `layer_opts.default_tile_styles.multilinestring`
+        * `layer_opts.default_tile_styles.multipolygon`
+        * `layer_opts.default_tile_styles.point`
+        * `layer_opts.default_tile_styles.polygon`
+    * `layer_opts.public_opts`
+* `mailer`
+    * `mailer.address`
+    * `mailer.authentication`
+    * `mailer.enable_starttls_auto`
+    * `mailer.from`
+    * `mailer.password`
+    * `mailer.port`
+    * `mailer.template`
+        * `mailer.template.app_link`
+        * `mailer.template.app_name`
+        * `mailer.template.footer_text`
+        * `mailer.template.header_logo_url`
+        * `mailer.template.include_carto_links`
+        * `mailer.template.support_link`
+    * `mailer.user_name`
+* `oauth`
+* `oauth.box`
+* `oauth.box.application_name`
+* `oauth.box.box_host`
+* `oauth.box.client_id`
+* `oauth.box.client_secret`
+* `oauth.dropbox`
+* `oauth.dropbox.app_key`
+* `oauth.dropbox.app_secret`
+* `oauth.dropbox.callback_url`
+* `oauth.gdrive`
+* `oauth.gdrive.application_name`
+* `oauth.gdrive.callback_url`
+* `oauth.gdrive.client_id`
+* `oauth.gdrive.client_secret`
+* `oauth.github`
+* `oauth.github.client_id`
+* `oauth.github.client_secret`
+* `oauth.instagram`
+* `oauth.instagram.app_key`
+* `oauth.instagram.app_secret`
+* `oauth.instagram.callback_url`
+* `oauth.mailchimp`
+* `oauth.mailchimp.app_key`
+* `oauth.mailchimp.app_secret`
+* `oauth.mailchimp.callback_url`
+* `ogr2ogr`
+* `ogr2ogr.binary`
+* `ogr2ogr.csv_guessing`
+* `ogr2ogr.memory_limit`
+* `olark`
+* `olark.app_id`
+* `org_metadata_api`
+* `org_metadata_api.host`
+* `org_metadata_api.password`
+* `org_metadata_api.port`
+* `org_metadata_api.timeout`
+* `org_metadata_api.username`
+* `overviews`
+* `overviews.min_rows`
+* `overviews.statement_timeout`
+* `overviews.tolerance_px`
+* `password_secret`
+* `passwords`
+* `passwords.expiration_in_d`
+* `passwords.rate_limit`
+* `passwords.rate_limit.count`
+* `passwords.rate_limit.max_burst`
+* `passwords.rate_limit.period`
+* `python_path`
+* `reports`
+* `reports.mail_to`
+* `rollbar_api_key`
+* `s3`
+* `s3.access_key_id`
+* `s3.async_long_uploads`
+* `s3.bucket_name`
+* `s3.proxy_uri`
+* `s3.region`
+* `s3.s3_endpoint`
+* `s3.secret_access_key`
+* `s3.url_ttl`
+* `secret_key_base`
+* `secret_token`
+* `segment`
+* `segment.api_key`
+* `session_domain`
+* `subdomainless_urls`
+* `superadmin`
+* `superadmin.password`
+* `superadmin.username`
+* `trackjs`
+    * `trackjs.app_keys`
+        * `trackjs.app_keys.editor`
+        * `trackjs.app_keys.embeds`
+    * `trackjs.customer`
+    * `trackjs.enabled`
+* `tumblr`
+    * `tumblr.api_key`
+* `unp_temporal_folder`
+* `uploads_path`
+* `users_dumps`
+    * `users_dumps.service`
+    * `users_dumps.service.port`
+* `watcher`
+    * `watcher.ttl`
+
