@@ -1,6 +1,17 @@
 # PostgreSQL in CartoDB
 
+This page has information about:
+
+* The structure of the PostgreSQL databases that back the Carto application
+* The various PostgreSQL extensions that enable specific functionality within the application
+
 ## Overview
+
+Carto uses several kinds of databases within PostgreSQL:
+
+* The metadata database, typically named `carto_db_<ENVIRONMENT>`, such as `carto_db_development`
+* User databases, which isolate user data tables
+* The geocoding database, typically named `dataservices_db`
 
 ## Metadata Database
 
